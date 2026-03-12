@@ -1,0 +1,2088 @@
+import { useState, useEffect, useRef } from 'react';
+import { Send, Mic, User, Sparkles, Loader2, Image as ImageIcon, X, Square, Search, Copy, Check, Camera, Edit, Grid, Globe, Code, Folder, Gift, ChevronDown, Settings, Plus, AudioLines, Sidebar, Paperclip, Cpu, Terminal, Zap, Aperture, Atom, Layout, Monitor, Smartphone, Palette, Link, Layers, ShoppingBag, PenTool, Gamepad2, Rocket, Database, Server, Activity } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import Markdown from 'react-markdown';
+import { generateOplumResponse, generateOplumImage, generateOplumVideo, categorizeConversation, Content } from './lib/gemini';
+
+const OplumThinkingAnimation = () => {
+  const [thinkingText, setThinkingText] = useState("Synthesizing Cosmic Knowledge...");
+  const texts = [
+    "Analyzing emotional resonance...",
+    "Accessing 11D cosmic grid...",
+    "Synthesizing response...",
+    "Aligning multidimensional data...",
+    "Formulating absolute logic...",
+    "Quantum entanglement established...",
+    "Bypassing event horizon...",
+    "Synchronizing neural pathways..."
+  ];
+
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      i = (i + 1) % texts.length;
+      setThinkingText(texts[i]);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="flex items-start gap-4 w-full max-w-3xl mx-auto mb-6 px-4 sm:px-6">
+      <div className="relative w-12 h-12 flex items-center justify-center shrink-0 mt-1">
+        {/* Outer rotating rings */}
+        <motion.div
+          animate={{ rotate: 360, scale: [1, 1.1, 1] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 rounded-full border-2 border-purple-500/30 border-t-purple-500"
+        />
+        <motion.div
+          animate={{ rotate: -360, scale: [1, 1.2, 1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-1 rounded-full border border-emerald-400/20 border-b-emerald-400"
+        />
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-2 rounded-full border border-blue-400/10 border-l-blue-400 border-dashed"
+        />
+        
+        {/* Core */}
+        <div className="w-7 h-7 bg-gradient-to-br from-indigo-600 via-purple-600 to-emerald-500 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(168,85,247,0.6)] z-10">
+          <motion.div
+            animate={{ scale: [1, 1.3, 1], rotate: [0, 180, 360] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Sparkles className="w-4 h-4 text-white" />
+          </motion.div>
+        </div>
+        
+        {/* Particle effects */}
+        {[...Array(4)].map((_, i) => (
+          <motion.div
+            key={i}
+            animate={{ 
+              scale: [0, 1, 0],
+              x: [0, (i % 2 === 0 ? 20 : -20) * Math.random()],
+              y: [0, (i < 2 ? 20 : -20) * Math.random()],
+              opacity: [0, 0.8, 0]
+            }}
+            transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.4 }}
+            className="absolute w-1 h-1 bg-purple-400 rounded-full"
+          />
+        ))}
+      </div>
+      
+      <div className="flex-1 bg-gradient-to-br from-white via-purple-50/20 to-emerald-50/10 border border-purple-100/40 rounded-2xl p-6 shadow-sm relative overflow-hidden">
+        {/* Scanning light effect */}
+        <motion.div 
+          animate={{ x: ["-150%", "250%"] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+          className="absolute top-0 bottom-0 w-48 bg-gradient-to-r from-transparent via-purple-400/15 to-transparent -skew-x-12"
+        />
+        
+        <div className="flex flex-col gap-5 relative z-10">
+          <div className="flex items-center gap-4">
+            {/* Neural Waveform */}
+            <div className="flex gap-1.5 items-end h-5">
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  animate={{ height: ["4px", "20px", "4px"] }}
+                  transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.15, ease: "easeInOut" }}
+                  className={`w-1 rounded-full ${
+                    i % 2 === 0 ? 'bg-purple-500' : 'bg-emerald-400'
+                  }`}
+                />
+              ))}
+            </div>
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={thinkingText}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 10 }}
+                transition={{ duration: 0.4 }}
+                className="flex flex-col"
+              >
+                <span className="text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-emerald-600 tracking-wider uppercase">
+                  {thinkingText}
+                </span>
+                <span className="text-[10px] text-gray-400 font-mono">Quantum Processing Active</span>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          
+          {/* Data stream lines */}
+          <div className="space-y-3">
+            <div className="h-1.5 w-full bg-gray-100/50 rounded-full overflow-hidden">
+              <motion.div 
+                className="h-full bg-gradient-to-r from-purple-500/30 via-indigo-500/30 to-emerald-500/30 rounded-full"
+                animate={{ x: ["-100%", "100%"] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              />
+            </div>
+            <div className="h-1.5 w-3/4 bg-gray-100/50 rounded-full overflow-hidden">
+              <motion.div 
+                className="h-full bg-gradient-to-r from-emerald-500/30 via-indigo-500/30 to-purple-500/30 rounded-full"
+                animate={{ x: ["100%", "-100%"] }}
+                transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const SmartHomeDashboard = ({ onClose, isDarkMode, onCommand, smartDevices }: { onClose: () => void, isDarkMode: boolean, onCommand: (cmd: string) => void, smartDevices: any[] }) => {
+  const modes = [
+    { icon: "☀️", name: "Good Morning", desc: "Warm natural light + open blinds", cmd: "Activate Good Morning mode: warm natural light and open blinds" },
+    { icon: "🌙", name: "Good Night", desc: "Turn off all lights + dim night light", cmd: "Activate Good Night mode: turn off all lights and activate dim night light" },
+    { icon: "🕯️", name: "Romantic Mood", desc: "Dim red light + soft music", cmd: "Activate Romantic mode: dim red light and play soft music" },
+    { icon: "📖", name: "Reading", desc: "Strong focused light + TV off", cmd: "Activate Reading mode: strong focused light and turn off TV" },
+    { icon: "🎬", name: "Movie", desc: "Dim light + closed blinds + TV on", cmd: "Activate Movie mode: dim light, close blinds, and turn on TV" },
+    { icon: "🎉", name: "Party", desc: "Moving colored lights + loud music", cmd: "Activate Party mode: moving colored lights and loud music" },
+    { icon: "🍽️", name: "Dinner", desc: "Dining table light + soft music", cmd: "Activate Dinner mode: dining table light and soft music" },
+    { icon: "🧹", name: "Cleaning", desc: "Strong light + smart vacuum on", cmd: "Activate Cleaning mode: strong light and turn on smart vacuum" },
+  ];
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      className={`fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6 backdrop-blur-xl ${isDarkMode ? 'bg-black/80' : 'bg-white/80'}`}
+    >
+      <div className={`w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col rounded-3xl border shadow-2xl ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}>
+        <div className="p-6 border-b flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center">
+              <Zap className="w-6 h-6 text-amber-500" />
+            </div>
+            <div>
+              <h2 className={`text-xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Smart Home Dashboard</h2>
+              <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>Full control of your smart home via Oplum</p>
+            </div>
+          </div>
+          <button onClick={onClose} className={`p-2 rounded-full transition-colors ${isDarkMode ? 'hover:bg-gray-800 text-gray-400' : 'hover:bg-gray-100 text-gray-500'}`}>
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {smartDevices.map((device, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ y: -5 }}
+                className={`p-5 rounded-2xl border text-right flex flex-col gap-3 transition-all group ${
+                  isDarkMode 
+                    ? 'bg-gray-800/50 border-gray-700 hover:border-amber-500/50 hover:bg-gray-800' 
+                    : 'bg-gray-50 border-gray-200 hover:border-amber-500/50 hover:bg-white hover:shadow-lg'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="text-3xl">{device.icon}</div>
+                  <div className={`px-2 py-1 rounded-md text-[10px] font-bold uppercase ${
+                    device.status === 'On' || device.status === 'Active' || device.status === 'Unlocked'
+                      ? 'bg-emerald-500/10 text-emerald-500' 
+                      : 'bg-gray-500/10 text-gray-500'
+                  }`}>
+                    {device.status}
+                  </div>
+                </div>
+                <div>
+                  <div className={`font-bold text-base mb-0.5 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{device.name}</div>
+                  <div className={`text-[10px] ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>{device.room} • {device.type}</div>
+                </div>
+                <div className="mt-auto pt-4 flex gap-2">
+                  <button 
+                    onClick={() => onCommand(`${device.status === 'On' ? 'Turn off' : 'Turn on'} ${device.name}`)}
+                    className={`flex-1 py-2 rounded-xl text-[10px] font-bold transition-colors ${
+                      isDarkMode ? 'bg-gray-700 hover:bg-amber-500 text-white' : 'bg-white hover:bg-amber-500 hover:text-white shadow-sm'
+                    }`}
+                  >
+                    {device.status === 'On' ? 'Off' : 'On'}
+                  </button>
+                  <button className={`p-2 rounded-xl transition-colors ${isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-white hover:bg-gray-100 shadow-sm'}`}>
+                    <Settings className="w-3 h-3 text-gray-400" />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <h3 className={`font-bold mt-8 mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+            <Zap className="w-5 h-5 text-amber-500" /> Quick Scenes
+          </h3>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            {modes.map((mode, i) => (
+              <motion.button
+                key={i}
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => { onCommand(mode.cmd); onClose(); }}
+                className={`p-3 rounded-xl border text-center flex flex-col items-center gap-2 transition-all ${
+                  isDarkMode 
+                    ? 'bg-gray-800/30 border-gray-700 hover:border-amber-500/50 hover:bg-gray-800' 
+                    : 'bg-gray-50 border-gray-200 hover:border-amber-500/50 hover:bg-white shadow-sm'
+                }`}
+              >
+                <div className="text-xl">{mode.icon}</div>
+                <div className={`text-[10px] font-bold ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{mode.name}</div>
+              </motion.button>
+            ))}
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className={`p-6 rounded-2xl border ${isDarkMode ? 'bg-gray-800/30 border-gray-700' : 'bg-blue-50/50 border-blue-100'}`}>
+              <h3 className={`font-bold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                <Activity className="w-5 h-5 text-blue-500" /> Active Protocols
+              </h3>
+              <div className="grid grid-cols-2 gap-2">
+                {['Matter', 'Thread', 'Zigbee', 'Wi-Fi', 'Z-Wave', 'KNX'].map((p, i) => (
+                  <div key={i} className={`flex items-center gap-2 p-2 rounded-lg ${isDarkMode ? 'bg-gray-900/50' : 'bg-white shadow-sm'}`}>
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] font-bold text-gray-400">{p}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className={`p-6 rounded-2xl border ${isDarkMode ? 'bg-gray-800/30 border-gray-700' : 'bg-purple-50/50 border-purple-100'}`}>
+              <h3 className={`font-bold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                <Sparkles className="w-5 h-5 text-purple-500" /> Oplum Automation
+              </h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">Cinema Mode</span>
+                  <div className="w-8 h-4 bg-purple-600 rounded-full relative"><div className="absolute right-1 top-1 w-2 h-2 bg-white rounded-full" /></div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">Smart Energy Saving</span>
+                  <div className="w-8 h-4 bg-gray-600 rounded-full relative"><div className="absolute left-1 top-1 w-2 h-2 bg-white rounded-full" /></div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">Access Protection</span>
+                  <div className="w-8 h-4 bg-purple-600 rounded-full relative"><div className="absolute right-1 top-1 w-2 h-2 bg-white rounded-full" /></div>
+                </div>
+              </div>
+            </div>
+            <div className={`p-6 rounded-2xl border ${isDarkMode ? 'bg-gray-800/30 border-gray-700' : 'bg-amber-50/50 border-amber-100'}`}>
+              <h3 className={`font-bold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                <Zap className="w-5 h-5 text-amber-500" /> Energy Consumption
+              </h3>
+              <div className="flex items-end gap-1 h-20 mb-2">
+                {[40, 60, 30, 80, 50, 90, 70].map((h, i) => (
+                  <motion.div 
+                    key={i} 
+                    initial={{ height: 0 }} 
+                    animate={{ height: `${h}%` }} 
+                    className="flex-1 bg-amber-500/40 rounded-t-sm" 
+                  />
+                ))}
+              </div>
+              <div className="flex justify-between text-[10px] text-gray-400">
+                <span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+export default function App() {
+  const [history, setHistory] = useState<Content[]>([
+    {
+      role: 'model',
+      parts: [{ text: 'Welcome. I am Oplum, your ultimate Master AI. I am here to assist you in any domain and any language. How can I help you today?' }]
+    }
+  ]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [category, setCategory] = useState<string>('New Chat');
+  const [searchQuery, setSearchQuery] = useState<string | null>(null);
+  
+  // Smart Scroll State
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const [autoScroll, setAutoScroll] = useState(true);
+
+  const handleScroll = () => {
+    if (!chatContainerRef.current) return;
+    const { scrollTop, scrollHeight, clientHeight } = chatContainerRef.current;
+    const isNearBottom = scrollHeight - scrollTop - clientHeight < 100;
+    setAutoScroll(isNearBottom);
+  };
+  
+  // Voice Mode States
+  const [isVoiceMode, setIsVoiceMode] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceText, setVoiceText] = useState('');
+  
+  // Image Upload State
+  const [selectedImage, setSelectedImage] = useState<{ data: string; mimeType: string; url: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
+
+  // Copy State
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+  // Camera States
+  const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  // UI States
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [showAttachmentMenu, setShowAttachmentMenu] = useState(false);
+  const [isCXCMode, setIsCXCMode] = useState(false);
+  const [isQuantumXMode, setIsQuantumXMode] = useState(false);
+  const [isSCXPROMode, setIsSCXPROMode] = useState(false);
+  const [showModelDropdown, setShowModelDropdown] = useState(false);
+  const [showInputModelDropdown, setShowInputModelDropdown] = useState(false);
+  const [showSmartHome, setShowSmartHome] = useState(false);
+  const [hasApiKey, setHasApiKey] = useState(true);
+  const [showIntro, setShowIntro] = useState(true);
+  const [isKeySelected, setIsKeySelected] = useState(false);
+
+  // Smart Home State
+  const [smartDevices, setSmartDevices] = useState([
+    { id: 'lights', name: 'Philips Hue Lighting', status: 'Off', type: 'lighting', room: 'Living Room', icon: '💡' },
+    { id: 'ac', name: 'Nest Thermostat', status: '22°C', type: 'climate', room: 'Living Room', icon: '🌡️' },
+    { id: 'lock', name: 'Yale Smart Lock', status: 'Locked', type: 'security', room: 'Front Door', icon: '🔒' },
+    { id: 'blinds', name: 'IKEA FYRTUR Blinds', status: 'Closed', type: 'covers', room: 'Bedroom', icon: '🪟' },
+    { id: 'tv', name: 'Samsung Family Hub', status: 'Standby', type: 'media', room: 'Kitchen', icon: '📺' },
+    { id: 'vacuum', name: 'Roborock Vacuum', status: 'Charging', type: 'appliance', room: 'Hallway', icon: '🧹' },
+    { id: 'camera', name: 'Ring Doorbell', status: 'Active', type: 'security', room: 'Entrance', icon: '🔔' },
+    { id: 'plug', name: 'TP-Link Smart Plug', status: 'On', type: 'plug', room: 'Office', icon: '🔌' },
+  ]);
+
+  useEffect(() => {
+    const checkKey = async () => {
+      if ((window as any).aistudio) {
+        const selected = await (window as any).aistudio.hasSelectedApiKey();
+        setIsKeySelected(selected);
+      }
+    };
+    checkKey();
+  }, []);
+
+  const openKeySelector = async () => {
+    if ((window as any).aistudio) {
+      await (window as any).aistudio.openSelectKey();
+      setIsKeySelected(true);
+    }
+  };
+
+  const isDarkMode = isCXCMode || isQuantumXMode || isSCXPROMode;
+
+  useEffect(() => {
+    if (hasApiKey) {
+      const timer = setTimeout(() => setShowIntro(false), 6000);
+      return () => clearTimeout(timer);
+    }
+  }, [hasApiKey]);
+
+  useEffect(() => {
+    const checkApiKey = async () => {
+      if ((window as any).aistudio?.hasSelectedApiKey) {
+        const hasKey = await (window as any).aistudio.hasSelectedApiKey();
+        setHasApiKey(hasKey);
+      }
+    };
+    checkApiKey();
+  }, []);
+
+  const handleSelectApiKey = async () => {
+    if ((window as any).aistudio?.openSelectKey) {
+      await (window as any).aistudio.openSelectKey();
+      setHasApiKey(true);
+    }
+  };
+
+  const handleCopy = (text: string, idx: number) => {
+    navigator.clipboard.writeText(text);
+    setCopiedIndex(idx);
+    setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  const startCamera = async () => {
+    setIsCameraOpen(true);
+    setShowAttachmentMenu(false);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+    } catch (err) {
+      console.error("Camera access denied", err);
+      alert("Unable to access camera.");
+      setIsCameraOpen(false);
+    }
+  };
+
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+    setIsCameraOpen(false);
+  };
+
+  const captureImage = () => {
+    if (videoRef.current) {
+      const canvas = document.createElement('canvas');
+      canvas.width = videoRef.current.videoWidth;
+      canvas.height = videoRef.current.videoHeight;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(videoRef.current, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg');
+        const base64 = dataUrl.split(',')[1];
+        setSelectedImage({ data: base64, mimeType: 'image/jpeg', url: dataUrl });
+        stopCamera();
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (autoScroll) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [history, autoScroll]);
+
+  const handleSend = async (overrideText?: string) => {
+    const textToSend = overrideText || input.trim();
+    if (!textToSend && !selectedImage) return;
+    if (isLoading) return;
+
+    if (history.length === 1 && textToSend) {
+      categorizeConversation(textToSend).then(cat => setCategory(cat));
+    }
+
+    const currentImage = selectedImage;
+    setInput('');
+    setSelectedImage(null);
+    setIsLoading(true);
+    setSearchQuery(null);
+    setShowAttachmentMenu(false);
+
+    const newUserContent: Content = {
+      role: 'user',
+      parts: []
+    };
+    if (textToSend) newUserContent.parts.push({ text: textToSend });
+    if (currentImage) newUserContent.parts.push({ inlineData: { data: currentImage.data, mimeType: currentImage.mimeType } });
+
+    const newHistory = [...history, newUserContent];
+    setHistory([...newHistory, { role: 'model', parts: [{ text: '' }] }]);
+
+    try {
+      const mode = isSCXPROMode ? 'scxpro' : isQuantumXMode ? 'quantumx' : isCXCMode ? 'cxc' : 'standard';
+      const stream = await generateOplumResponse(newHistory, mode);
+      
+      let fullText = '';
+      let functionCallToExecute: any = null;
+
+      for await (const chunk of stream) {
+        if (chunk.candidates?.[0]?.groundingMetadata?.webSearchQueries?.length) {
+          setSearchQuery(chunk.candidates[0].groundingMetadata.webSearchQueries[0]);
+        }
+
+        if (chunk.functionCalls && chunk.functionCalls.length > 0) {
+          functionCallToExecute = chunk.functionCalls[0];
+          break;
+        }
+        if (chunk.text) {
+          fullText += chunk.text;
+          setHistory(prev => {
+            const updatedHistory = [...prev];
+            updatedHistory[updatedHistory.length - 1].parts[0].text = fullText;
+            return updatedHistory;
+          });
+          if (isVoiceMode) setVoiceText(fullText);
+        }
+      }
+      
+      if (functionCallToExecute && functionCallToExecute.name === 'generate_image') {
+        setLoadingText('Generating image via Oplum visual engines...');
+        const imagePrompt = functionCallToExecute.args.prompt;
+        
+        try {
+          const imageData = await generateOplumImage(imagePrompt);
+          if (imageData) {
+             setHistory(prev => {
+               const updatedHistory = [...prev];
+               updatedHistory[updatedHistory.length - 1].parts = [
+                 { text: 'Image generated successfully via Oplum superhuman systems.' },
+                 { inlineData: imageData }
+               ];
+               return updatedHistory;
+             });
+             if (isVoiceMode) {
+               setVoiceText('Image generated successfully.');
+               speakText('Image generated successfully.');
+             }
+          } else {
+             throw new Error("No image data");
+          }
+        } catch (e) {
+           setHistory(prev => {
+             const updatedHistory = [...prev];
+             updatedHistory[updatedHistory.length - 1].parts[0].text = 'Sorry, an error occurred while connecting to the image generation servers.';
+             return updatedHistory;
+           });
+        }
+      } else if (functionCallToExecute && functionCallToExecute.name === 'generate_video') {
+        if (!isKeySelected && (window as any).aistudio) {
+          setLoadingText('Please select a paid API key to generate video...');
+          await openKeySelector();
+        }
+        
+        setLoadingText('Generating cinematic video via Oplum engines... this may take a minute.');
+        const videoPrompt = functionCallToExecute.args.prompt;
+        const aspectRatio = functionCallToExecute.args.aspectRatio || '16:9';
+        
+        try {
+          const videoUrl = await generateOplumVideo(videoPrompt, aspectRatio);
+          if (videoUrl) {
+             setHistory(prev => {
+               const updatedHistory = [...prev];
+               updatedHistory[updatedHistory.length - 1].parts = [
+                 { text: 'Cinematic video generated successfully in ultra-high resolution via Oplum systems.' },
+                 { videoUrl: videoUrl }
+               ];
+               return updatedHistory;
+             });
+             if (isVoiceMode) {
+               setVoiceText('Video generated successfully.');
+               speakText('Video generated successfully.');
+             }
+          } else {
+             throw new Error("No video data");
+          }
+        } catch (e) {
+           setHistory(prev => {
+             const updatedHistory = [...prev];
+             updatedHistory[updatedHistory.length - 1].parts[0].text = 'Sorry, an error occurred while connecting to the video generation servers.';
+             return updatedHistory;
+           });
+        }
+      } else if (functionCallToExecute && functionCallToExecute.name === 'control_smart_home') {
+        const { device, action, value, room } = functionCallToExecute.args;
+        setLoadingText(`Executing command: ${action} on ${device}...`);
+        
+        // Simulate device control
+        setTimeout(() => {
+          setSmartDevices(prev => prev.map(d => {
+            if (d.name.toLowerCase().includes(device.toLowerCase()) || d.type.toLowerCase().includes(device.toLowerCase())) {
+              let newStatus = action === 'turn_on' ? 'On' : action === 'turn_off' ? 'Off' : action === 'lock' ? 'Locked' : action === 'unlock' ? 'Unlocked' : value || d.status;
+              return { ...d, status: newStatus };
+            }
+            return d;
+          }));
+
+          setHistory(prev => {
+            const updatedHistory = [...prev];
+            updatedHistory[updatedHistory.length - 1].parts[0].text = `Command executed successfully. ${action === 'turn_on' ? 'Turned on' : action === 'turn_off' ? 'Turned off' : action} device ${device} in ${room || 'the house'}. Current status: ${value || (action === 'turn_on' ? 'On' : 'Off')}.`;
+            return updatedHistory;
+          });
+          
+          if (isVoiceMode) {
+            speakText(`Command executed successfully on ${device}`);
+          }
+          setIsLoading(false);
+        }, 1500);
+        return; // Exit early as we handle setIsLoading(false) in timeout
+      } else if (isVoiceMode && fullText) {
+        speakText(fullText);
+      }
+    } catch (error: any) {
+      console.error('Error:', error);
+      const isQuotaError = error?.message?.includes('429') || error?.message?.includes('RESOURCE_EXHAUSTED');
+      
+      setHistory(prev => {
+        const updatedHistory = [...prev];
+        if (isQuotaError) {
+          updatedHistory[updatedHistory.length - 1].parts[0].text = 'Sorry, you have exceeded your usage quota (Quota Exceeded). Please wait a while or switch to a paid API key to continue using advanced features.';
+        } else {
+          updatedHistory[updatedHistory.length - 1].parts[0].text = 'Sorry, a connection error occurred. Please try again.';
+        }
+        return updatedHistory;
+      });
+      
+      if (isQuotaError && (window as any).aistudio) {
+        // Optionally prompt to select a new key if quota is hit
+        setTimeout(() => {
+          if (confirm('You have exceeded the usage quota. Would you like to select a new API key?')) {
+            openKeySelector();
+          }
+        }, 1000);
+      }
+      
+      if (isVoiceMode) speakText(isQuotaError ? 'Sorry, you have exceeded the usage quota.' : 'Sorry, a connection error occurred.');
+    } finally {
+      setIsLoading(false);
+      setSearchQuery(null);
+    }
+  };
+
+  const [loadingText, setLoadingText] = useState('');
+
+  const loadingStates = [
+    'Connecting to secure servers...',
+    'Bypassing security protocols...',
+    'Analyzing data...',
+    'Executing command...'
+  ];
+
+  useEffect(() => {
+    let interval: any;
+    if (isLoading) {
+      let i = 0;
+      setLoadingText(loadingStates[0]);
+      interval = setInterval(() => {
+        i = (i + 1) % loadingStates.length;
+        setLoadingText(loadingStates[i]);
+      }, 1500);
+    }
+    return () => clearInterval(interval);
+  }, [isLoading]);
+
+  const speakText = (text: string) => {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    
+    const cleanText = text.replace(/[*#_`]/g, '');
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    
+    const voices = window.speechSynthesis.getVoices();
+    const arabicVoice = voices.find(v => v.lang.startsWith('ar') && v.name.includes('Google')) ||
+                        voices.find(v => v.lang.startsWith('ar'));
+    
+    if (arabicVoice) {
+      utterance.voice = arabicVoice;
+      utterance.lang = arabicVoice.lang;
+    }
+
+    utterance.rate = 0.9; 
+    utterance.pitch = 0.6; 
+    
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const startVoiceMode = () => {
+    setIsVoiceMode(true);
+    setVoiceText('Listening to you...');
+    startListening();
+  };
+
+  const stopVoiceMode = () => {
+    setIsVoiceMode(false);
+    setIsListening(false);
+    if (recognitionRef.current) {
+      recognitionRef.current.stop();
+    }
+    window.speechSynthesis.cancel();
+  };
+
+  const startListening = async () => {
+    if (!('webkitSpeechRecognition' in window)) {
+      alert('Sorry, the browser does not support voice recognition.');
+      setIsVoiceMode(false);
+      return;
+    }
+    
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(track => track.stop());
+    } catch (err) {
+      console.error('Microphone permission denied', err);
+      setVoiceText('يرجى السماح باستخدام الميكروفون من إعدادات المتصفح.');
+      setIsListening(false);
+      return;
+    }
+    
+    const SpeechRecognition = (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognitionRef.current = recognition;
+    
+    recognition.lang = 'ar-SA';
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => setIsListening(true);
+    
+    recognition.onresult = (event: any) => {
+      let interimTranscript = '';
+      let finalTranscript = '';
+
+      for (let i = event.resultIndex; i < event.results.length; ++i) {
+        if (event.results[i].isFinal) {
+          finalTranscript += event.results[i][0].transcript;
+        } else {
+          interimTranscript += event.results[i][0].transcript;
+        }
+      }
+      
+      if (interimTranscript) {
+         setVoiceText(interimTranscript);
+      }
+      
+      if (finalTranscript) {
+        setVoiceText(finalTranscript);
+        handleSend(finalTranscript);
+      }
+    };
+    
+    recognition.onerror = (event: any) => {
+      console.error('Speech recognition error', event.error);
+      setIsListening(false);
+      if (event.error === 'not-allowed') {
+        setVoiceText('Please allow microphone access from browser settings.');
+      } else {
+        setVoiceText('A microphone error occurred.');
+      }
+    };
+    
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognition.start();
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = (reader.result as string).split(',')[1];
+      setSelectedImage({ data: base64, mimeType: file.type, url: URL.createObjectURL(file) });
+      setShowAttachmentMenu(false);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const startNewChat = () => {
+    setHistory([
+      {
+        role: 'model',
+        parts: [{ text: 'Welcome. I am Oplum, your ultimate Master AI. I am here to assist you in any domain and any language. How can I help you today?' }]
+      }
+    ]);
+    setInput('');
+    setSelectedImage(null);
+  };
+
+  const Oplum3DLogo = () => (
+    <div className="relative w-32 h-32 flex items-center justify-center mb-6" style={{ perspective: '1200px' }}>
+      <motion.div
+        animate={{ rotateX: [0, 360], rotateY: [0, 360], scale: [1, 1.1, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+        className="absolute inset-0 border-[1px] border-purple-500/40 rounded-full"
+        style={{ transformStyle: 'preserve-3d' }}
+      />
+      <motion.div
+        animate={{ rotateX: [360, 0], rotateY: [0, 360], scale: [1, 1.2, 1] }}
+        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+        className="absolute inset-4 border-[2px] border-blue-400/30 rounded-full"
+        style={{ transformStyle: 'preserve-3d' }}
+      />
+      <motion.div
+        animate={{ rotateZ: [0, 360] }}
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        className="absolute inset-8 border-[1px] border-emerald-400/20 rounded-full border-dashed"
+      />
+      <motion.div
+        animate={{ scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        className="w-14 h-14 bg-gradient-to-br from-indigo-500 via-purple-600 to-emerald-500 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(168,85,247,0.8)] z-10"
+      >
+        <Sparkles className="w-7 h-7 text-white" />
+      </motion.div>
+    </div>
+  );
+
+  if (!hasApiKey) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 font-sans text-slate-200">
+        <div className="bg-slate-900 p-8 rounded-2xl border border-slate-800 max-w-md w-full text-center shadow-2xl">
+          <div className="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Cpu className="w-8 h-8 text-purple-500" />
+          </div>
+          <h1 className="text-2xl font-bold text-white mb-4">Oplum Master AI</h1>
+          <p className="text-slate-400 mb-8">
+            To activate the world's most powerful image generator (4K resolution, book cover format) and consciousness generators, please link your API key.
+          </p>
+          <button 
+            onClick={handleSelectApiKey}
+            className="w-full py-3 px-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-xl font-medium transition-all shadow-lg shadow-purple-500/25"
+          >
+            Connect API Key
+          </button>
+          <p className="mt-4 text-xs text-slate-500">
+            يتطلب مشروع Google Cloud مدفوع. <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noreferrer" className="text-purple-400 hover:underline">المزيد من المعلومات</a>
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`flex h-screen font-sans overflow-hidden flex-row-reverse relative transition-colors duration-700 ${isDarkMode ? 'bg-black text-white' : 'bg-white text-gray-900'}`}>
+      
+      {/* Intro Animation Overlay */}
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, filter: "blur(30px)", scale: 2 }}
+            transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[200] bg-[#02000a] flex flex-col items-center justify-center overflow-hidden"
+            style={{ perspective: '2000px' }}
+          >
+            {/* Deep space background */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.15)_0%,rgba(0,0,0,1)_80%)]" />
+            
+            {/* Moving Cyber Grid Floor (City perspective) */}
+            <motion.div 
+              initial={{ rotateX: 80, y: 200, z: -500, opacity: 0 }}
+              animate={{ rotateX: 80, y: 200, z: 0, opacity: 0.5 }}
+              transition={{ duration: 4, ease: "easeOut" }}
+              className="absolute bottom-0 w-[200vw] h-[200vh] bg-[linear-gradient(to_right,#3b82f640_1px,transparent_1px),linear-gradient(to_bottom,#3b82f640_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" 
+              style={{ transformStyle: 'preserve-3d' }}
+            />
+
+            {/* Digital Earth / Globe */}
+            <motion.div
+              initial={{ scale: 0, y: 100 }}
+              animate={{ scale: 1, y: -40 }}
+              transition={{ duration: 2, type: "spring", bounce: 0.3 }}
+              className="relative w-64 h-64 md:w-96 md:h-96 flex items-center justify-center"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {/* Core Glow */}
+              <div className="absolute inset-10 bg-blue-600/20 rounded-full blur-3xl animate-pulse" />
+
+              {/* Longitude Rings */}
+              {[0, 30, 60, 90, 120, 150].map((deg, i) => (
+                <motion.div
+                  key={`long-${i}`}
+                  animate={{ rotateY: [deg, deg + 360] }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0 border-[1px] border-blue-500/40 rounded-full"
+                  style={{ transformStyle: 'preserve-3d', transform: `rotateY(${deg}deg)` }}
+                />
+              ))}
+
+              {/* Latitude Rings */}
+              {[30, 60, 90].map((percent, i) => (
+                <motion.div
+                  key={`lat-${i}`}
+                  className="absolute border-[1px] border-purple-500/40 rounded-full"
+                  style={{
+                    width: `${percent}%`,
+                    height: `${percent}%`,
+                    transform: `rotateX(75deg) translateZ(${i === 0 ? 80 : i === 1 ? 0 : -80}px)`,
+                    transformStyle: 'preserve-3d'
+                  }}
+                />
+              ))}
+
+              {/* Equator Data Ring */}
+              <motion.div
+                animate={{ rotateZ: [0, -360] }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute w-[110%] h-[110%] border-[2px] border-emerald-400/50 rounded-full border-dashed"
+                style={{ transform: 'rotateX(75deg)' }}
+              />
+
+              {/* Orbiting Satellites / Nodes */}
+              <motion.div
+                animate={{ rotateY: [0, 360], rotateX: [20, 20] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                <div className="absolute top-1/2 -left-4 w-3 h-3 bg-emerald-400 rounded-full shadow-[0_0_15px_#34d399]" style={{ transform: 'translateZ(100px)' }} />
+                <div className="absolute top-1/4 -right-4 w-2 h-2 bg-purple-400 rounded-full shadow-[0_0_15px_#c084fc]" style={{ transform: 'translateZ(-100px)' }} />
+              </motion.div>
+            </motion.div>
+            
+            {/* Text & Loading */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.5, duration: 1 }}
+              className="absolute bottom-20 flex flex-col items-center gap-4 z-10"
+            >
+              <h1 className="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 tracking-[0.4em] uppercase">
+                OPLUM
+              </h1>
+              <div className="text-blue-300/80 font-mono text-xs md:text-sm tracking-[0.3em] uppercase flex items-center gap-2">
+                <Globe className="w-4 h-4 animate-pulse" />
+                <span className="animate-pulse">Global Network Synchronization...</span>
+              </div>
+              
+              {/* Progress Bar */}
+              <div className="w-64 h-1 bg-blue-900/50 rounded-full overflow-hidden mt-2">
+                <motion.div 
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 4, ease: "easeInOut", delay: 1 }}
+                  className="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-emerald-500 shadow-[0_0_10px_#8b5cf6]"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Camera Overlay */}
+      <AnimatePresence>
+        {isCameraOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[100] flex flex-col items-center justify-center"
+          >
+            <button onClick={stopCamera} className="absolute top-6 right-6 p-3 text-white hover:bg-white/10 rounded-full transition-colors">
+              <X className="w-6 h-6" />
+            </button>
+            
+            <div className="relative rounded-2xl overflow-hidden bg-black max-w-2xl w-full mx-4 shadow-2xl">
+              <video ref={videoRef} autoPlay playsInline className="w-full h-auto max-h-[70vh] object-cover" />
+            </div>
+
+            <div className="mt-8">
+              <button onClick={captureImage} className="w-16 h-16 bg-white rounded-full border-4 border-gray-300 flex items-center justify-center hover:bg-gray-200 transition-colors shadow-lg">
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Voice Mode Overlay */}
+      <AnimatePresence>
+        {isVoiceMode && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className={`fixed inset-0 backdrop-blur-md z-[100] flex flex-col items-center justify-center ${isDarkMode ? 'bg-black/95' : 'bg-white/95'}`}
+          >
+            <button onClick={stopVoiceMode} className={`absolute top-6 right-6 p-3 rounded-full transition-colors ${isDarkMode ? 'text-gray-400 hover:bg-gray-800' : 'text-gray-500 hover:bg-gray-100'}`}>
+              <X className="w-6 h-6" />
+            </button>
+
+            <div className="max-w-2xl w-full px-8 text-center mb-12">
+              <p className={`text-3xl font-light leading-relaxed ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>
+                {voiceText}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center">
+              {isListening ? (
+                <button onClick={() => recognitionRef.current?.stop()} className={`w-20 h-20 rounded-full flex items-center justify-center transition-colors shadow-xl ${isDarkMode ? 'bg-gray-800 text-white hover:bg-gray-700' : 'bg-black text-white hover:bg-gray-800'}`}>
+                  <Square className="w-8 h-8 fill-current" />
+                </button>
+              ) : isLoading ? (
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center ${isDarkMode ? 'bg-gray-800 text-gray-200' : 'bg-gray-100 text-gray-800'}`}>
+                  <Loader2 className="w-8 h-8 animate-spin" />
+                </div>
+              ) : (
+                <button onClick={startListening} className={`w-20 h-20 rounded-full flex items-center justify-center transition-colors shadow-xl ${isDarkMode ? 'bg-gray-800 text-white hover:bg-gray-700' : 'bg-black text-white hover:bg-gray-800'}`}>
+                  <Mic className="w-8 h-8" />
+                </button>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Sidebar */}
+      <AnimatePresence initial={false}>
+        {isSidebarOpen && (
+          <motion.aside 
+            initial={{ width: 0, opacity: 0 }}
+            animate={{ width: 260, opacity: 1 }}
+            exit={{ width: 0, opacity: 0 }}
+            className={`flex flex-col border-r flex-shrink-0 overflow-hidden transition-colors duration-700 ${isDarkMode ? 'bg-gray-950 border-gray-800' : 'bg-[#f9f9f9] border-gray-200'}`}
+          >
+            {/* Top section */}
+            <div className="p-3 flex items-center justify-between">
+              <div className={`flex items-center gap-2 font-semibold text-lg px-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>
+                <Sparkles className="w-5 h-5" /> Oplum
+              </div>
+              <button onClick={() => setIsSidebarOpen(false)} className={`p-2 rounded-md transition-colors ${isDarkMode ? 'text-gray-400 hover:bg-gray-800' : 'text-gray-500 hover:bg-gray-200'}`}>
+                <Sidebar className="w-5 h-5" />
+              </button>
+            </div>
+            
+            <div className="px-3 py-2">
+              <button onClick={startNewChat} className={`flex items-center justify-between w-full p-2 rounded-lg text-sm font-medium transition-colors ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <div className="flex items-center gap-2">
+                  <Edit className="w-4 h-4" /> New chat
+                </div>
+              </button>
+            </div>
+
+            {/* Nav items */}
+            <div className="px-3 py-2 space-y-0.5">
+              <button onClick={() => handleSend("Search through all my previous knowledge and summarize the most advanced concepts we've discussed.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Search className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Search chats</span>
+              </button>
+              <button onClick={() => handleSend("Generate a breathtaking 4K masterpiece image of a futuristic utopian city, highly detailed, book cover format.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <ImageIcon className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Images</span>
+              </button>
+              <button onClick={() => handleSend("Design the architecture and provide the core code for a scalable SaaS application using React, Node.js, and PostgreSQL.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Grid className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Applications</span>
+              </button>
+              <button onClick={() => handleSend("Perform a deep, exhaustive web search on the hidden layers of the internet regarding AGI (Artificial General Intelligence) development and provide a 2000-word report.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Globe className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Deep search</span>
+              </button>
+              <button onClick={() => handleSend("Write an advanced, highly optimized machine learning algorithm in Python for predictive modeling, including data preprocessing and neural network architecture.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Code className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Codex</span>
+              </button>
+              <button onClick={() => handleSend("Create a comprehensive project management plan for a 6-month enterprise software rollout, including milestones, risk assessment, and resource allocation.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Folder className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Projects</span>
+              </button>
+              <button onClick={() => setShowSmartHome(true)} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Zap className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Smart Home</span>
+              </button>
+              <button onClick={() => handleSend("Open my Smart Travel dashboard and show me my upcoming flight and hotel bookings.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Globe className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Smart Travel</span>
+              </button>
+              <button onClick={() => handleSend("Open my Smart Mail dashboard and show me my categorized emails and upcoming appointments.")} className={`flex items-center gap-3 w-full p-2 rounded-lg text-sm font-medium transition-colors text-left ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+                <Plus className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} /> <span className="truncate">Smart Mail</span>
+              </button>
+              <div className="mt-4 px-2 py-3 border-t border-gray-800/50">
+                <div className="text-[10px] uppercase tracking-wider text-gray-500 font-bold mb-2">Active Engine</div>
+                <div className={`flex items-center gap-2 p-2 rounded-lg ${isDarkMode ? 'bg-gray-800/50' : 'bg-gray-100'}`}>
+                  {isSCXPROMode ? <Zap className="w-4 h-4 text-orange-400" /> :
+                   isQuantumXMode ? <Atom className="w-4 h-4 text-indigo-400" /> :
+                   isCXCMode ? <Aperture className="w-4 h-4 text-blue-400" /> :
+                   <Sparkles className="w-4 h-4 text-green-500" />}
+                  <span className={`text-xs font-bold ${isDarkMode ? 'text-white' : 'text-gray-700'}`}>
+                    {isSCXPROMode ? 'SCX PRO' : isQuantumXMode ? 'Quantum X' : isCXCMode ? 'CXC' : 'Standard'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Chat History */}
+            <div className="flex-1 overflow-y-auto px-3 py-4 mt-2">
+              <div className={`text-xs font-semibold mb-2 px-2 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>Your chats</div>
+              <HistoryItem text="Python Colab Platform" isDarkMode={isDarkMode} />
+              <HistoryItem text="Media Startup Domains" isDarkMode={isDarkMode} />
+              <HistoryItem text="Market Analysis Platform" isDarkMode={isDarkMode} />
+            </div>
+
+            {/* User Profile */}
+            <div className={`p-3 border-t ${isDarkMode ? 'border-gray-800' : 'border-gray-200'}`}>
+              <div className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`}>
+                <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+                  IE
+                </div>
+                <div className="flex-1 text-sm overflow-hidden">
+                  <div className={`font-medium truncate ${isDarkMode ? 'text-gray-200' : 'text-gray-800'}`}>Ismail Erraji</div>
+                </div>
+              </div>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      {/* Main Content */}
+      <main className={`flex-1 flex flex-col relative min-w-0 transition-colors duration-700 ${
+        isDarkMode 
+          ? 'bg-black text-white' 
+          : 'bg-white bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]'
+      }`}>
+        {/* Smart Home Dashboard */}
+        <AnimatePresence>
+          {showSmartHome && (
+            <SmartHomeDashboard 
+              isDarkMode={isDarkMode} 
+              onClose={() => setShowSmartHome(false)} 
+              onCommand={(cmd) => handleSend(cmd)}
+              smartDevices={smartDevices}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Ambient Glow Decoration */}
+        <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[100px] pointer-events-none transition-colors duration-700 ${
+          isSCXPROMode ? 'bg-orange-900/30' :
+          isQuantumXMode ? 'bg-indigo-900/30' :
+          isCXCMode ? 'bg-blue-900/20' :
+          'bg-green-400/10'
+        }`} />
+        
+        {/* Header */}
+        <header className={`h-14 flex items-center justify-between px-4 sticky top-0 z-10 transition-colors duration-700 ${
+          isDarkMode ? 'bg-black/80 backdrop-blur-md border-b border-gray-800' : 'bg-white'
+        }`}>
+          <div className="flex items-center gap-2">
+            {!isSidebarOpen && (
+              <button onClick={() => setIsSidebarOpen(true)} className={`p-2 rounded-md transition-colors mr-2 ${isDarkMode ? 'text-gray-400 hover:bg-gray-800' : 'text-gray-500 hover:bg-gray-100'}`}>
+                <Sidebar className="w-5 h-5" />
+              </button>
+            )}
+            <div className="relative">
+              <div 
+                onClick={() => setShowModelDropdown(!showModelDropdown)}
+                className={`flex items-center gap-2 text-lg font-semibold cursor-pointer px-3 py-1.5 rounded-lg transition-colors ${
+                  isSCXPROMode ? 'text-white bg-black hover:bg-gray-900 shadow-[0_0_20px_rgba(249,115,22,0.6)]' :
+                  isQuantumXMode ? 'text-white bg-black hover:bg-gray-900 shadow-[0_0_20px_rgba(99,102,241,0.6)]' :
+                  isCXCMode ? 'text-white bg-black hover:bg-gray-900 shadow-[0_0_15px_rgba(59,130,246,0.5)]' :
+                  (isDarkMode ? 'text-gray-200 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-100')
+                }`}
+              >
+                Oplum 
+                {isSCXPROMode ? (
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-red-500 to-yellow-500 font-bold flex items-center gap-1">
+                    SCX PRO <Zap className="w-4 h-4 text-orange-400 animate-pulse" />
+                  </span>
+                ) : isQuantumXMode ? (
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500 font-bold flex items-center gap-1">
+                    Quantum X <Atom className="w-4 h-4 text-indigo-400 animate-spin-slow" />
+                  </span>
+                ) : isCXCMode ? (
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-500 to-teal-500 font-bold flex items-center gap-1">
+                    CXC <Aperture className="w-4 h-4 text-blue-400" />
+                  </span>
+                ) : (
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 font-bold flex items-center gap-1">
+                    Standard <Sparkles className="w-4 h-4 text-green-500" />
+                  </span>
+                )}
+                <ChevronDown className={`w-4 h-4 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`} />
+              </div>
+              
+              <AnimatePresence>
+                {showModelDropdown && (
+                  <motion.div 
+                    dir="ltr"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    className={`absolute top-full left-0 mt-2 w-72 border rounded-xl shadow-xl overflow-hidden z-50 flex flex-col ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}
+                  >
+                    <button 
+                      onClick={() => { setIsCXCMode(false); setIsQuantumXMode(false); setIsSCXPROMode(false); setShowModelDropdown(false); }}
+                      className={`w-full flex items-center justify-between px-4 py-3 transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-50'}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Sparkles className={`w-5 h-5 ${!isCXCMode && !isQuantumXMode && !isSCXPROMode ? 'text-green-500' : 'text-gray-400'}`} />
+                        <div className="text-left">
+                          <div className={`text-sm font-bold ${!isCXCMode && !isQuantumXMode && !isSCXPROMode ? (isDarkMode ? 'text-white' : 'text-gray-900') : (isDarkMode ? 'text-gray-300' : 'text-gray-700')}`}>Oplum Standard</div>
+                          <div className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>The Absolute Engine - Power of 5897 trillion PCs</div>
+                        </div>
+                      </div>
+                      {!isCXCMode && !isQuantumXMode && !isSCXPROMode && <Check className="w-4 h-4 text-green-500" />}
+                    </button>
+
+                    <button 
+                      onClick={() => { setIsSCXPROMode(true); setIsQuantumXMode(false); setIsCXCMode(false); setShowModelDropdown(false); }}
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Zap className={`w-5 h-5 ${isSCXPROMode ? 'text-orange-400 animate-pulse' : 'text-gray-500 group-hover:text-orange-400'}`} />
+                        <div className="text-left">
+                          <div className={`text-sm font-bold ${isSCXPROMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum SCX PRO</div>
+                          <div className="text-xs text-orange-500/70">500+ Super Features - Creative Engine X</div>
+                        </div>
+                      </div>
+                      {isSCXPROMode && <Check className="w-4 h-4 text-orange-400" />}
+                    </button>
+
+                    <button 
+                      onClick={() => { setIsQuantumXMode(true); setIsSCXPROMode(false); setIsCXCMode(false); setShowModelDropdown(false); }}
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Atom className={`w-5 h-5 ${isQuantumXMode ? 'text-indigo-400 animate-spin-slow' : 'text-gray-500 group-hover:text-indigo-400'}`} />
+                        <div className="text-left">
+                          <div className={`text-sm font-bold ${isQuantumXMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum Quantum X</div>
+                          <div className="text-xs text-indigo-500/70">Power equal to all devices in the universe × 1000</div>
+                        </div>
+                      </div>
+                      {isQuantumXMode && <Check className="w-4 h-4 text-indigo-400" />}
+                    </button>
+
+                    <button 
+                      onClick={() => { setIsCXCMode(true); setIsQuantumXMode(false); setIsSCXPROMode(false); setShowModelDropdown(false); }}
+                      className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Aperture className={`w-5 h-5 ${isCXCMode ? 'text-blue-400 animate-pulse' : 'text-gray-500 group-hover:text-blue-400'}`} />
+                        <div className="text-left">
+                          <div className={`text-sm font-bold ${isCXCMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum CXC</div>
+                          <div className="text-xs text-blue-500/70">865K Resolution - Absolute Reality</div>
+                        </div>
+                      </div>
+                      {isCXCMode && <Check className="w-4 h-4 text-blue-400" />}
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+          <div className="flex items-center gap-1 sm:gap-3">
+            <button className={`p-2 rounded-full transition-colors ${isDarkMode ? 'text-gray-400 hover:bg-gray-800' : 'text-gray-600 hover:bg-gray-100'}`}><User className="w-5 h-5" /></button>
+            <button className={`p-2 rounded-full transition-colors ${isDarkMode ? 'text-gray-400 hover:bg-gray-800' : 'text-gray-600 hover:bg-gray-100'}`}><Settings className="w-5 h-5" /></button>
+          </div>
+        </header>
+
+        {/* Chat Area */}
+        <div 
+          ref={chatContainerRef}
+          onScroll={handleScroll}
+          className="flex-1 overflow-y-auto flex flex-col items-center w-full z-10"
+        >
+          {history.length === 1 ? (
+            <div className="flex-1 flex flex-col items-center justify-center w-full max-w-3xl px-4 sm:px-6 pb-20 mt-10">
+              <motion.div 
+                animate={{ y: [0, -10, 0] }} 
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <Oplum3DLogo />
+              </motion.div>
+              <motion.h1 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className={`text-3xl sm:text-4xl font-medium mb-2 text-center ${isDarkMode ? 'text-white' : 'text-gray-800'}`}
+              >
+                What can I help you with today?
+              </motion.h1>
+              <motion.p 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className={`mb-8 text-center max-w-md ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}
+              >
+                {isSCXPROMode
+                  ? "I am Oplum SCX PRO, the Creative Engine X. I possess 500+ super features in programming, gaming, design, and AI."
+                  : isQuantumXMode
+                  ? "I am Oplum Quantum X, the Infinite Engine. My power is equal to all devices in the universe × 1000."
+                  : isCXCMode
+                  ? "I am Oplum CXC, the Absolute Reality Engine. My resolution is 865K (748 billion pixels)."
+                  : "I am Oplum Standard, the Absolute Engine. My power is equal to 5897 trillion PC gamers."}
+              </motion.p>
+
+              {/* Arlemgio Server Status (SCX PRO Exclusive) */}
+              {isSCXPROMode && (
+                <motion.div 
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="w-full max-w-3xl mb-6 px-4 py-2 bg-black/40 border border-orange-500/30 rounded-xl flex items-center justify-between backdrop-blur-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="relative">
+                      <Server className="w-4 h-4 text-orange-500" />
+                      <motion.div 
+                        animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                        className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full"
+                      />
+                    </div>
+                    <span className="text-[10px] uppercase tracking-widest text-orange-400 font-bold">Arlemgio Global Servers: Connected</span>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-1">
+                      <Activity className="w-3 h-3 text-emerald-500" />
+                      <span className="text-[9px] text-gray-400">Latency: 0.001ms</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Database className="w-3 h-3 text-blue-500" />
+                      <span className="text-[9px] text-gray-400">Throughput: 850 PB/s</span>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Quantum X Status (Exclusive) */}
+              {isQuantumXMode && (
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="w-full max-w-3xl mb-6 p-4 bg-indigo-950/30 border border-indigo-500/30 rounded-2xl backdrop-blur-md"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-indigo-500/20 rounded-lg">
+                        <Cpu className="w-5 h-5 text-indigo-400 animate-pulse" />
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-indigo-300 uppercase tracking-widest">Oplum Quantum Core</h4>
+                        <p className="text-[10px] text-indigo-400/70">1.2 Zettaflops | 500K Qubits</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <div className="px-2 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded text-[9px] text-emerald-400 font-mono">FUSION: STABLE</div>
+                      <div className="px-2 py-1 bg-blue-500/10 border border-blue-500/20 rounded text-[9px] text-blue-400 font-mono">TEMP: 4K</div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <div className="space-y-1">
+                      <div className="text-[9px] text-indigo-300/50 uppercase">Neural Load</div>
+                      <div className="h-1 bg-indigo-900/50 rounded-full overflow-hidden">
+                        <motion.div 
+                          animate={{ width: ["20%", "45%", "30%"] }}
+                          transition={{ duration: 3, repeat: Infinity }}
+                          className="h-full bg-indigo-500"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[9px] text-indigo-300/50 uppercase">Quantum Sync</div>
+                      <div className="h-1 bg-indigo-900/50 rounded-full overflow-hidden">
+                        <motion.div 
+                          animate={{ width: ["80%", "99%", "95%"] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                          className="h-full bg-purple-500"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[9px] text-indigo-300/50 uppercase">DNA Storage</div>
+                      <div className="h-1 bg-indigo-900/50 rounded-full overflow-hidden">
+                        <motion.div 
+                          animate={{ width: ["5%", "12%", "8%"] }}
+                          transition={{ duration: 5, repeat: Infinity }}
+                          className="h-full bg-emerald-500"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Tools Banner */}
+              <div className={`flex items-center gap-4 border px-4 py-2 rounded-full mb-8 shadow-sm transition-colors duration-700 ${
+                isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'
+              }`}>
+                {isSCXPROMode ? (
+                  <Zap className="w-4 h-4 text-orange-500 animate-pulse" />
+                ) : isQuantumXMode ? (
+                  <Atom className="w-4 h-4 text-indigo-500 animate-spin-slow" />
+                ) : isCXCMode ? (
+                  <Aperture className="w-4 h-4 text-blue-500" />
+                ) : (
+                  <Sparkles className="w-4 h-4 text-green-500" />
+                )}
+                <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                  {isSCXPROMode ? "Super Creator X Engine Active - 500+ Features" :
+                   isQuantumXMode ? "Infinite Power & Universal Reality Active" :
+                   isCXCMode ? "865K Resolution & Absolute Reality Active" :
+                   "Oplum Standard - Absolute Engine Active"}
+                </span>
+                <div className={`flex items-center gap-2 ml-4 border-l pl-4 ${isDarkMode ? 'border-gray-700' : 'border-gray-200'}`}>
+                  <Globe className="w-4 h-4 text-blue-500" />
+                  <Cpu className="w-4 h-4 text-purple-500" />
+                  <Search className="w-4 h-4 text-emerald-500" />
+                </div>
+              </div>
+
+              {/* Quick Actions */}
+              <motion.div 
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  hidden: { opacity: 0 },
+                  visible: {
+                    opacity: 1,
+                    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+                  }
+                }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full mb-8"
+              >
+                {isSCXPROMode ? (
+                  <>
+                    {/* SCX PRO Specific Actions */}
+                    {[
+                      { icon: Layout, label: "Create Presentation", color: "orange", prompt: "Create a professional presentation (Slides) about the future of AI in 2030." },
+                      { icon: Monitor, label: "Create Website", color: "blue", prompt: "Create a complete and professional website for a tech startup using React and Tailwind CSS." },
+                      { icon: Smartphone, label: "App Development", color: "emerald", prompt: "Develop a complete task management smartphone app with a modern UI." },
+                      { icon: Palette, label: "Creative Design", color: "purple", prompt: "Design a creative UI for a global educational platform." },
+                      { icon: ShoppingBag, label: "E-commerce Store", color: "amber", prompt: "Create a complete e-commerce store with a payment system and shopping cart." },
+                      { icon: PenTool, label: "Professional Blog", color: "rose", prompt: "Create a professional personal blog with a categories and search system." },
+                      { icon: Gamepad2, label: "Mini Games", color: "indigo", prompt: "Program a fun mini-game using JavaScript and Canvas." },
+                      { icon: Rocket, label: "Productivity Tools", color: "cyan", prompt: "Create a smart productivity tool for organizing time and projects." },
+                    ].map((action, idx) => (
+                      <motion.div key={idx} variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
+                        <button 
+                          onClick={() => handleSend(action.prompt)} 
+                          className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                            isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-orange-500/50 hover:shadow-[0_0_15px_rgba(245,158,11,0.15)]' : 'bg-white border-gray-200 hover:border-orange-300 hover:shadow-lg hover:-translate-y-1'
+                          }`}
+                        >
+                          <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? `bg-${action.color}-900/30 group-hover:bg-${action.color}-900/50` : `bg-${action.color}-50 group-hover:bg-${action.color}-100`}`}>
+                            <action.icon className={`w-5 h-5 text-${action.color}-500`} />
+                          </div>
+                          <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{action.label}</span>
+                        </button>
+                      </motion.div>
+                    ))}
+                    
+                    {/* Secondary SCX PRO Actions */}
+                    <motion.div className="col-span-full grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                      <button className={`flex items-center justify-center gap-2 p-3 border rounded-xl transition-all ${isDarkMode ? 'bg-gray-900/50 border-gray-800 hover:bg-gray-800' : 'bg-gray-50 border-gray-200 hover:bg-gray-100'}`}>
+                        <Link className="w-4 h-4 text-orange-500" />
+                        <span className="text-xs font-bold text-gray-400 uppercase tracking-tighter">Add Website Reference</span>
+                      </button>
+                      <button className={`flex items-center justify-center gap-2 p-3 border rounded-xl transition-all ${isDarkMode ? 'bg-gray-900/50 border-gray-800 hover:bg-gray-800' : 'bg-gray-50 border-gray-200 hover:bg-gray-100'}`}>
+                        <Layers className="w-4 h-4 text-purple-500" />
+                        <span className="text-xs font-bold text-gray-400 uppercase tracking-tighter">Import from Figma</span>
+                      </button>
+                    </motion.div>
+                  </>
+                ) : isQuantumXMode ? (
+                  <>
+                    {/* Quantum X Specific Actions */}
+                    {[
+                      { icon: Atom, label: "Human Brain Simulation", color: "indigo", prompt: "Perform a full simulation of the human brain and analyze digital consciousness." },
+                      { icon: Globe, label: "Earth Digital Twin", color: "blue", prompt: "Create a digital twin of the Earth with atomic precision for climate simulation." },
+                      { icon: Zap, label: "Nuclear Fusion Reactor", color: "amber", prompt: "Design a model for a miniature nuclear fusion reactor operating at 99% efficiency." },
+                      { icon: Rocket, label: "Interstellar Spacecraft", color: "purple", prompt: "Design a spacecraft capable of interstellar travel at near-light speed." },
+                      { icon: Activity, label: "Cancer Cure", color: "rose", prompt: "Use computing power to design a genetic drug that targets cancer cells with precision." },
+                      { icon: Database, label: "DNA Storage", color: "emerald", prompt: "Encode the entire human knowledge database into DNA code." },
+                      { icon: Search, label: "Search for Civilizations", color: "cyan", prompt: "Analyze cosmic radio signals to search for intelligent civilizations outside Earth." },
+                      { icon: Cpu, label: "Build AGI", color: "indigo", prompt: "Develop an architecture for an Artificial General Intelligence (AGI) that possesses self-awareness." },
+                    ].map((action, idx) => (
+                      <motion.div key={idx} variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
+                        <button 
+                          onClick={() => handleSend(action.prompt)} 
+                          className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                            isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-indigo-500/50 hover:shadow-[0_0_15px_rgba(99,102,241,0.15)]' : 'bg-white border-gray-200 hover:border-indigo-300 hover:shadow-lg hover:-translate-y-1'
+                          }`}
+                        >
+                          <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? `bg-${action.color}-900/30 group-hover:bg-${action.color}-900/50` : `bg-${action.color}-50 group-hover:bg-${action.color}-100`}`}>
+                            <action.icon className={`w-5 h-5 text-${action.color}-500`} />
+                          </div>
+                          <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{action.label}</span>
+                        </button>
+                      </motion.div>
+                    ))}
+                  </>
+                ) : isCXCMode ? (
+                  <>
+                    {/* CXC Specific Actions */}
+                    {[
+                      { icon: ImageIcon, label: "Generate 865K Image", color: "blue", prompt: "Create a super-realistic ultra-high resolution (865K) image of a stunning natural landscape in the future." },
+                      { icon: Aperture, label: "Create Realistic Video", color: "cyan", prompt: "Create a very realistic cinematic video depicting a smart city in space." },
+                      { icon: Camera, label: "Cinematography", color: "indigo", prompt: "Create a realistic cinematic scene in 865K resolution showing very fine details of a human face." },
+                      { icon: Sparkles, label: "Documentary Film", color: "teal", prompt: "Create a segment from a realistic documentary film about the deep ocean in ultra-high resolution." },
+                    ].map((action, idx) => (
+                      <motion.div key={idx} variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
+                        <button 
+                          onClick={() => handleSend(action.prompt)} 
+                          className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                            isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)]' : 'bg-white border-gray-200 hover:border-blue-300 hover:shadow-lg hover:-translate-y-1'
+                          }`}
+                        >
+                          <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? `bg-${action.color}-900/30 group-hover:bg-${action.color}-900/50` : `bg-${action.color}-50 group-hover:bg-${action.color}-100`}`}>
+                            <action.icon className={`w-5 h-5 text-${action.color}-500`} />
+                          </div>
+                          <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{action.label}</span>
+                        </button>
+                      </motion.div>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => setShowSmartHome(true)} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-amber-500/50 hover:shadow-[0_0_15px_rgba(245,158,11,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-amber-900/30 group-hover:bg-amber-900/50' : 'bg-amber-50 group-hover:bg-amber-100'}`}><Zap className="w-5 h-5 text-amber-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Smart Home Control</span>
+                      </button>
+                    </motion.div>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => handleSend('Plan a luxury 7-day trip to Tokyo, including flight options, 5-star hotels, and a detailed cultural itinerary.')} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-blue-900/30 group-hover:bg-blue-900/50' : 'bg-blue-50 group-hover:bg-blue-100'}`}><Globe className="w-5 h-5 text-blue-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Smart Travel Plan</span>
+                      </button>
+                    </motion.div>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => handleSend('Categorize my recent emails, draft replies to the urgent ones, and summarize my schedule for the next 3 days.')} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-emerald-900/30 group-hover:bg-emerald-900/50' : 'bg-emerald-50 group-hover:bg-emerald-100'}`}><Plus className="w-5 h-5 text-emerald-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Smart Mail Manager</span>
+                      </button>
+                    </motion.div>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => handleSend('Conduct a deep web search on the latest advancements in Quantum Computing and provide a comprehensive 1200+ words report.')} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-blue-900/30 group-hover:bg-blue-900/50' : 'bg-blue-50 group-hover:bg-blue-100'}`}><Search className="w-5 h-5 text-blue-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Deep Web Search</span>
+                      </button>
+                    </motion.div>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => handleSend('Design a professional 4K book cover for a sci-fi novel titled "Dimensions of Consciousness". Use the generate_image tool.')} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-purple-500/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-purple-900/30 group-hover:bg-purple-900/50' : 'bg-purple-50 group-hover:bg-purple-100'}`}><ImageIcon className="w-5 h-5 text-purple-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Design Book Cover</span>
+                      </button>
+                    </motion.div>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => handleSend('Develop a complete, production-ready web application for task management using React and Tailwind CSS. Provide the full code and architecture.')} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-emerald-900/30 group-hover:bg-emerald-900/50' : 'bg-emerald-50 group-hover:bg-emerald-100'}`}><Code className="w-5 h-5 text-emerald-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Web App Development</span>
+                      </button>
+                    </motion.div>
+                    <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } } }}>
+                      <button onClick={() => handleSend('Analyze the complex data of global financial markets, predict future trends, and provide a detailed 1200+ words analytical report.')} className={`w-full flex items-center gap-3 p-4 border rounded-2xl transition-all text-left group ${
+                        isDarkMode ? 'bg-gray-900 border-gray-800 hover:border-amber-500/50 hover:shadow-[0_0_15px_rgba(245,158,11,0.15)]' : 'bg-white border-gray-200 hover:border-purple-300 hover:shadow-lg hover:-translate-y-1'
+                      }`}>
+                        <div className={`p-2 rounded-lg transition-colors ${isDarkMode ? 'bg-amber-900/30 group-hover:bg-amber-900/50' : 'bg-amber-50 group-hover:bg-amber-100'}`}><Grid className="w-5 h-5 text-amber-500" /></div>
+                        <span className={`text-sm font-medium ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>Complex Data Analysis</span>
+                      </button>
+                    </motion.div>
+                  </>
+                )}
+              </motion.div>
+              
+              {/* Centered Input */}
+              <div className="w-full relative">
+                {selectedImage && (
+                  <div className="absolute bottom-full left-4 mb-4 relative inline-block">
+                    <img src={selectedImage.url} alt="Preview" className="h-16 rounded-lg border border-gray-200 shadow-sm object-cover" />
+                    <button 
+                      onClick={() => setSelectedImage(null)}
+                      className="absolute -top-2 -right-2 bg-gray-800 text-white rounded-full p-1 hover:bg-black shadow-md"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                )}
+                
+                <div className={`flex items-center border shadow-[0_0_15px_rgba(0,0,0,0.05)] rounded-full px-2 sm:px-4 py-2 sm:py-3 transition-all ${
+                  isQuantumXMode
+                    ? 'bg-gray-900 border-gray-800 focus-within:ring-1 focus-within:ring-indigo-500/50 focus-within:border-indigo-500/50 shadow-[0_0_20px_rgba(99,102,241,0.1)]'
+                    : isCXCMode
+                    ? 'bg-gray-900 border-gray-800 focus-within:ring-1 focus-within:ring-blue-500/50 focus-within:border-blue-500/50 shadow-[0_0_20px_rgba(59,130,246,0.1)]'
+                    : isSCXPROMode
+                    ? 'bg-gray-900 border-gray-800 focus-within:ring-1 focus-within:ring-orange-500/50 focus-within:border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.1)]'
+                    : 'bg-white border-gray-300 focus-within:ring-1 focus-within:ring-gray-300 focus-within:border-gray-400'
+                }`}>
+                  <div className="relative flex items-center gap-1">
+                    <button 
+                      onClick={() => setShowAttachmentMenu(!showAttachmentMenu)}
+                      className={`p-2 rounded-full transition-colors ${
+                        isDarkMode ? 'text-gray-400 hover:text-white hover:bg-gray-800' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100'
+                      }`}
+                    >
+                      <Plus className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </button>
+                    
+                    {/* Model Selector Button */}
+                    <div className="relative">
+                        <button
+                          onClick={() => setShowInputModelDropdown(!showInputModelDropdown)}
+                          className={`p-2 rounded-full transition-colors flex items-center gap-1 ${
+                            isQuantumXMode ? 'text-indigo-400 hover:bg-gray-800' :
+                            isCXCMode ? 'text-blue-400 hover:bg-gray-800' :
+                            isSCXPROMode ? 'text-orange-400 hover:bg-gray-800' : 
+                            `text-green-600 ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-100'}`
+                          }`}
+                          title="Select Engine"
+                        >
+                          {isQuantumXMode ? <Atom className="w-5 h-5 sm:w-6 sm:h-6 animate-spin-slow" /> :
+                           isCXCMode ? <Aperture className="w-5 h-5 sm:w-6 sm:h-6" /> :
+                           isSCXPROMode ? <Zap className="w-5 h-5 sm:w-6 sm:h-6" /> : 
+                           <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />}
+                          <ChevronDown className="w-3 h-3 opacity-50" />
+                        </button>
+                      
+                      <AnimatePresence>
+                        {showInputModelDropdown && (
+                          <motion.div 
+                            dir="ltr"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 10 }}
+                            className={`absolute bottom-full left-0 mb-2 w-64 border rounded-xl shadow-xl overflow-hidden z-50 flex flex-col ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}
+                          >
+                            <button 
+                              onClick={() => { setIsCXCMode(false); setIsQuantumXMode(false); setIsSCXPROMode(false); setShowInputModelDropdown(false); }}
+                              className={`w-full flex items-center justify-between px-4 py-3 transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-50'}`}
+                            >
+                              <div className="flex items-center gap-3">
+                                <Sparkles className={`w-4 h-4 ${!isCXCMode && !isQuantumXMode && !isSCXPROMode ? 'text-green-500' : 'text-gray-400'}`} />
+                                <div className="text-left">
+                                  <div className={`text-sm font-bold ${!isCXCMode && !isQuantumXMode && !isSCXPROMode ? (isDarkMode ? 'text-white' : 'text-gray-900') : (isDarkMode ? 'text-gray-300' : 'text-gray-700')}`}>Oplum Standard</div>
+                                  <div className={`text-[10px] ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>The Absolute Engine - Power of 5897 trillion PCs</div>
+                                </div>
+                              </div>
+                              {!isCXCMode && !isQuantumXMode && !isSCXPROMode && <Check className="w-4 h-4 text-green-500" />}
+                            </button>
+
+                            <button 
+                              onClick={() => { setIsSCXPROMode(true); setIsQuantumXMode(false); setIsCXCMode(false); setShowInputModelDropdown(false); }}
+                              className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                            >
+                              <div className="flex items-center gap-3">
+                                <Zap className={`w-4 h-4 ${isSCXPROMode ? 'text-orange-400 animate-pulse' : 'text-gray-500 group-hover:text-orange-400'}`} />
+                                <div className="text-left">
+                                  <div className={`text-sm font-bold ${isSCXPROMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum SCX PRO</div>
+                                  <div className="text-[10px] text-orange-500/70">500+ Super Features - Creative Engine X</div>
+                                </div>
+                              </div>
+                              {isSCXPROMode && <Check className="w-4 h-4 text-orange-400" />}
+                            </button>
+
+                            <button 
+                              onClick={() => { setIsQuantumXMode(true); setIsSCXPROMode(false); setIsCXCMode(false); setShowInputModelDropdown(false); }}
+                              className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                            >
+                              <div className="flex items-center gap-3">
+                                <Atom className={`w-4 h-4 ${isQuantumXMode ? 'text-indigo-400 animate-spin-slow' : 'text-gray-500 group-hover:text-indigo-400'}`} />
+                                <div className="text-left">
+                                  <div className={`text-sm font-bold ${isQuantumXMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum Quantum X</div>
+                                  <div className="text-[10px] text-indigo-500/70">Power equal to all devices in the universe × 1000</div>
+                                </div>
+                              </div>
+                              {isQuantumXMode && <Check className="w-4 h-4 text-indigo-400" />}
+                            </button>
+
+                            <button 
+                              onClick={() => { setIsCXCMode(true); setIsQuantumXMode(false); setIsSCXPROMode(false); setShowInputModelDropdown(false); }}
+                              className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                            >
+                              <div className="flex items-center gap-3">
+                                <Aperture className={`w-4 h-4 ${isCXCMode ? 'text-blue-400 animate-pulse' : 'text-gray-500 group-hover:text-blue-400'}`} />
+                                <div className="text-left">
+                                  <div className={`text-sm font-bold ${isCXCMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum CXC</div>
+                                  <div className="text-[10px] text-blue-500/70">865K Resolution - Absolute Reality</div>
+                                </div>
+                              </div>
+                              {isCXCMode && <Check className="w-4 h-4 text-blue-400" />}
+                            </button>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                    
+                    {/* Attachment Menu */}
+                    <AnimatePresence>
+                      {showAttachmentMenu && (
+                        <motion.div 
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          className={`absolute bottom-full left-0 mb-2 border rounded-xl shadow-lg py-2 w-48 z-50 ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}
+                        >
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            ref={fileInputRef}
+                            onChange={handleImageUpload}
+                          />
+                          <button onClick={() => fileInputRef.current?.click()} className={`w-full flex items-center gap-3 px-4 py-2 text-sm transition-colors ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-50'}`}>
+                            <ImageIcon className="w-4 h-4" /> Upload Image
+                          </button>
+                          <button onClick={startCamera} className={`w-full flex items-center gap-3 px-4 py-2 text-sm transition-colors ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-50'}`}>
+                            <Camera className="w-4 h-4" /> Take Photo
+                          </button>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                  
+                  <input 
+                    type="text" 
+                    placeholder={
+                      isQuantumXMode ? "Command the infinite power..." :
+                      isCXCMode ? "Command the absolute reality..." :
+                      isSCXPROMode ? "Command the super engine..." : "Message Oplum..."
+                    }
+                    className={`flex-1 bg-transparent border-none focus:ring-0 px-2 sm:px-3 text-base outline-none ${
+                      isDarkMode ? 'text-white placeholder-gray-500' : 'text-gray-800 placeholder-gray-400'
+                    }`}
+                    value={input}
+                    onChange={e => setInput(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSend();
+                      }
+                    }}
+                  />
+                  
+                  <div className="flex items-center gap-1 sm:gap-2">
+                    {input.trim() || selectedImage ? (
+                      <button 
+                        onClick={() => handleSend()}
+                        disabled={isLoading}
+                        className={`p-2 text-white rounded-full transition-colors disabled:opacity-50 ${
+                          isSCXPROMode ? 'bg-orange-600 hover:bg-orange-500 shadow-[0_0_15px_rgba(249,115,22,0.4)]' :
+                          isQuantumXMode ? 'bg-indigo-600 hover:bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.4)]' :
+                          isCXCMode ? 'bg-blue-600 hover:bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.4)]' :
+                          'bg-green-600 hover:bg-green-500'
+                        }`}
+                      >
+                        {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+                      </button>
+                    ) : (
+                      <>
+                        <button onClick={startVoiceMode} className={`p-2 rounded-full transition-colors ${
+                          isDarkMode ? 'text-gray-400 hover:text-white hover:bg-gray-800' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100'
+                        }`}>
+                          <Mic className="w-5 h-5" />
+                        </button>
+                        <button onClick={startVoiceMode} className={`p-2 text-white rounded-full transition-colors ${
+                          isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-black hover:bg-gray-800'
+                        }`}>
+                          <AudioLines className="w-5 h-5" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="w-full max-w-3xl px-4 sm:px-6 py-6 pb-40 space-y-8">
+              {history.map((msg, idx) => {
+                if (idx === 0) return null; // Skip initial greeting in chat view
+                return (
+                  <div key={idx} className={`flex gap-4 sm:gap-6 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                    {msg.role === 'model' && (
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1 ${
+                        isSCXPROMode ? 'bg-gradient-to-br from-orange-600 to-red-800 shadow-[0_0_15px_rgba(249,115,22,0.6)]' :
+                        isQuantumXMode ? 'bg-gradient-to-br from-indigo-600 to-pink-800 shadow-[0_0_15px_rgba(99,102,241,0.6)]' :
+                        isCXCMode ? 'bg-gradient-to-br from-blue-500 to-teal-700 shadow-[0_0_15px_rgba(59,130,246,0.5)]' :
+                        'bg-green-600'
+                      }`}>
+                        {isSCXPROMode ? <Zap className="w-4 h-4 text-white animate-pulse" /> :
+                         isQuantumXMode ? <Atom className="w-4 h-4 text-white animate-spin-slow" /> :
+                         isCXCMode ? <Aperture className="w-4 h-4 text-white" /> :
+                         <Sparkles className="w-4 h-4 text-white" />}
+                      </div>
+                    )}
+                    
+                    <div className={`flex flex-col gap-2 max-w-[85%] ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+                      {msg.parts.map((part, pIdx) => (
+                        <div key={pIdx} className="w-full relative group">
+                          {part.videoUrl && (
+                            <div className="relative inline-block w-full max-w-2xl">
+                              <video 
+                                src={part.videoUrl} 
+                                controls 
+                                className="w-full rounded-2xl mb-2 border border-gray-200 shadow-sm"
+                              />
+                              <div className="absolute top-4 right-4 bg-black/60 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm">
+                                865K Reality Engine
+                              </div>
+                            </div>
+                          )}
+                          {part.inlineData && (
+                            <div className="relative inline-block">
+                              <img 
+                                src={`data:${part.inlineData.mimeType};base64,${part.inlineData.data}`} 
+                                alt="Uploaded" 
+                                className="max-w-xs sm:max-w-md rounded-2xl mb-2 border border-gray-200 shadow-sm"
+                                referrerPolicy="no-referrer"
+                              />
+                              {msg.role === 'model' && (
+                                <button 
+                                  onClick={() => handleSend("Beautify the previous image to become a stunning masterpiece. Add cinematic lighting, ultra-HD 4K details, and magical colors. Make it a professional book cover.")}
+                                  className="absolute bottom-4 right-4 bg-black/70 hover:bg-black text-white px-4 py-2 rounded-full backdrop-blur-md flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                                >
+                                  <Sparkles className="w-4 h-4 text-amber-400" />
+                                  <span className="text-sm font-medium">Beautify Image</span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+                          {part.text && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className={`px-5 py-3.5 rounded-3xl ${
+                                msg.role === 'user'
+                                  ? (isDarkMode ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-900')
+                                  : (isDarkMode ? 'bg-transparent text-gray-200' : 'bg-transparent text-gray-900')
+                              }`}
+                            >
+                              <div className={`markdown-body text-base leading-relaxed ${isDarkMode ? 'dark-mode-markdown' : ''}`}>
+                                <Markdown>{part.text || ''}</Markdown>
+                                
+                                {msg.role === 'model' && idx === history.length - 1 && isLoading && (
+                                  <motion.span
+                                    animate={{ opacity: [0, 1, 0] }}
+                                    transition={{ repeat: Infinity, duration: 0.8 }}
+                                    className="inline-block w-2 h-4 bg-purple-500 ml-1 align-middle"
+                                  />
+                                )}
+                                
+                                {msg.role === 'model' && idx === history.length - 1 && searchQuery && (
+                                  <div className={`mt-4 flex items-center gap-2 text-xs font-mono px-3 py-2 rounded-lg border ${isDarkMode ? 'bg-gray-900 border-gray-800 text-gray-400' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
+                                    <Search className="w-3.5 h-3.5 animate-pulse" />
+                                    <span>Search: {searchQuery}</span>
+                                  </div>
+                                )}
+                              </div>
+                              
+                              {/* Action Buttons for Model */}
+                              {msg.role === 'model' && (
+                                <div className="mt-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <button onClick={() => handleCopy(part.text || '', idx)} className={`p-1.5 rounded-md transition-colors ${isDarkMode ? 'text-gray-400 hover:text-gray-200 hover:bg-gray-800' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`} title="Copy">
+                                    {copiedIndex === idx ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+                                  </button>
+                                </div>
+                              )}
+                            </motion.div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+              {isLoading && <OplumThinkingAnimation />}
+              <div ref={messagesEndRef} />
+            </div>
+          )}
+        </div>
+
+        {/* Bottom Input (when chat is active) */}
+        {history.length > 1 && (
+          <div className={`absolute bottom-0 left-0 right-0 pt-10 pb-6 px-4 flex justify-center z-20 transition-colors duration-700 ${
+            isDarkMode ? 'bg-gradient-to-t from-black via-black to-transparent' : 'bg-gradient-to-t from-white via-white to-transparent'
+          }`}>
+            <div className="w-full max-w-3xl relative">
+              {selectedImage && (
+                <div className="absolute bottom-full left-4 mb-4 relative inline-block">
+                  <img src={selectedImage.url} alt="Preview" className="h-16 rounded-lg border border-gray-200 shadow-sm object-cover" />
+                  <button 
+                    onClick={() => setSelectedImage(null)}
+                    className="absolute -top-2 -right-2 bg-gray-800 text-white rounded-full p-1 hover:bg-black shadow-md"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              )}
+
+              <div className={`flex items-center border rounded-full px-2 sm:px-4 py-2 sm:py-3 transition-all ${
+                isQuantumXMode
+                  ? 'bg-gray-900 border-gray-800 focus-within:bg-black focus-within:border-indigo-500/50 focus-within:shadow-[0_0_20px_rgba(99,102,241,0.1)]'
+                  : isCXCMode
+                  ? 'bg-gray-900 border-gray-800 focus-within:bg-black focus-within:border-blue-500/50 focus-within:shadow-[0_0_20px_rgba(59,130,246,0.1)]'
+                  : isSCXPROMode 
+                  ? 'bg-gray-900 border-gray-800 focus-within:bg-black focus-within:border-orange-500/50 focus-within:shadow-[0_0_20px_rgba(249,115,22,0.1)]' 
+                  : 'bg-[#f4f4f4] border-transparent focus-within:bg-white focus-within:border-gray-300 focus-within:shadow-[0_0_15px_rgba(0,0,0,0.05)]'
+              }`}>
+                <div className="relative flex items-center gap-1">
+                  <button 
+                    onClick={() => setShowAttachmentMenu(!showAttachmentMenu)}
+                    className={`p-2 rounded-full transition-colors ${
+                      isDarkMode ? 'text-gray-400 hover:text-white hover:bg-gray-800' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200'
+                    }`}
+                  >
+                    <Plus className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </button>
+
+                  {/* Model Selector Button */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowInputModelDropdown(!showInputModelDropdown)}
+                      className={`p-2 rounded-full transition-colors flex items-center gap-1 ${
+                        isQuantumXMode ? 'text-indigo-400 hover:bg-gray-800' :
+                        isCXCMode ? 'text-blue-400 hover:bg-gray-800' :
+                        isSCXPROMode ? 'text-orange-400 hover:bg-gray-800' : 
+                        `text-green-600 ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-200'}`
+                      }`}
+                      title="Select Engine"
+                    >
+                      {isSCXPROMode ? <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-orange-400 animate-pulse" /> :
+                       isQuantumXMode ? <Atom className="w-5 h-5 sm:w-6 sm:h-6 animate-spin-slow" /> :
+                       isCXCMode ? <Aperture className="w-5 h-5 sm:w-6 sm:h-6" /> :
+                       <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />}
+                      <ChevronDown className="w-3 h-3 opacity-50" />
+                    </button>
+                    
+                    <AnimatePresence>
+                      {showInputModelDropdown && (
+                        <motion.div 
+                          dir="ltr"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          className={`absolute bottom-full left-0 mb-2 w-64 border rounded-xl shadow-xl overflow-hidden z-50 flex flex-col ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}
+                        >
+                          <button 
+                            onClick={() => { setIsCXCMode(false); setIsQuantumXMode(false); setIsSCXPROMode(false); setShowInputModelDropdown(false); }}
+                            className={`w-full flex items-center justify-between px-4 py-3 transition-colors ${isDarkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-50'}`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <Sparkles className={`w-4 h-4 ${!isCXCMode && !isQuantumXMode && !isSCXPROMode ? 'text-green-500' : 'text-gray-400'}`} />
+                              <div className="text-left">
+                                <div className={`text-sm font-bold ${!isCXCMode && !isQuantumXMode && !isSCXPROMode ? (isDarkMode ? 'text-white' : 'text-gray-900') : (isDarkMode ? 'text-gray-300' : 'text-gray-700')}`}>Oplum Standard</div>
+                                <div className={`text-[10px] ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>المحرك المطلق - قوة 5897 ترليون PC</div>
+                              </div>
+                            </div>
+                            {!isCXCMode && !isQuantumXMode && !isSCXPROMode && <Check className="w-4 h-4 text-green-500" />}
+                          </button>
+
+                          <button 
+                            onClick={() => { setIsSCXPROMode(true); setIsQuantumXMode(false); setIsCXCMode(false); setShowInputModelDropdown(false); }}
+                            className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                          >
+                            <div className="flex items-center gap-3">
+                              <Zap className={`w-4 h-4 ${isSCXPROMode ? 'text-orange-400 animate-pulse' : 'text-gray-500 group-hover:text-orange-400'}`} />
+                              <div className="text-left">
+                                <div className={`text-sm font-bold ${isSCXPROMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum SCX PRO</div>
+                                <div className="text-[10px] text-orange-500/70">500+ ميزة خارقة - المحرك المبدع X</div>
+                              </div>
+                            </div>
+                            {isSCXPROMode && <Check className="w-4 h-4 text-orange-400" />}
+                          </button>
+
+                          <button 
+                            onClick={() => { setIsQuantumXMode(true); setIsSCXPROMode(false); setIsCXCMode(false); setShowInputModelDropdown(false); }}
+                            className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                          >
+                            <div className="flex items-center gap-3">
+                              <Atom className={`w-4 h-4 ${isQuantumXMode ? 'text-indigo-400 animate-spin-slow' : 'text-gray-500 group-hover:text-indigo-400'}`} />
+                              <div className="text-left">
+                                <div className={`text-sm font-bold ${isQuantumXMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum Quantum X</div>
+                                <div className="text-[10px] text-indigo-500/70">قوته تعادل كل أجهزة الكون × 1000</div>
+                              </div>
+                            </div>
+                            {isQuantumXMode && <Check className="w-4 h-4 text-indigo-400" />}
+                          </button>
+
+                          <button 
+                            onClick={() => { setIsCXCMode(true); setIsQuantumXMode(false); setIsSCXPROMode(false); setShowInputModelDropdown(false); }}
+                            className="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-900 bg-black transition-colors border-t border-gray-800 group"
+                          >
+                            <div className="flex items-center gap-3">
+                              <Aperture className={`w-4 h-4 ${isCXCMode ? 'text-blue-400 animate-pulse' : 'text-gray-500 group-hover:text-blue-400'}`} />
+                              <div className="text-left">
+                                <div className={`text-sm font-bold ${isCXCMode ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500' : 'text-gray-300 group-hover:text-white'}`}>Oplum CXC</div>
+                                <div className="text-[10px] text-blue-500/70">دقة 865K - واقعية مطلقة</div>
+                              </div>
+                            </div>
+                            {isCXCMode && <Check className="w-4 h-4 text-blue-400" />}
+                          </button>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Attachment Menu */}
+                  <AnimatePresence>
+                    {showAttachmentMenu && (
+                      <motion.div 
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        className={`absolute bottom-full left-0 mb-2 border rounded-xl shadow-lg py-2 w-48 z-50 ${isDarkMode ? 'bg-gray-900 border-gray-800' : 'bg-white border-gray-200'}`}
+                      >
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          ref={fileInputRef}
+                          onChange={handleImageUpload}
+                        />
+                        <button onClick={() => fileInputRef.current?.click()} className={`w-full flex items-center gap-3 px-4 py-2 text-sm transition-colors ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-50'}`}>
+                          <ImageIcon className="w-4 h-4" /> Upload Image
+                        </button>
+                        <button onClick={startCamera} className={`w-full flex items-center gap-3 px-4 py-2 text-sm transition-colors ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-50'}`}>
+                          <Camera className="w-4 h-4" /> Take Photo
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <input 
+                  type="text" 
+                  placeholder={
+                    isQuantumXMode ? "Command the infinite power..." :
+                    isCXCMode ? "Command the absolute reality..." :
+                    isSCXPROMode ? "Command the super engine..." : "Message Oplum..."
+                  }
+                  className={`flex-1 bg-transparent border-none focus:ring-0 px-2 sm:px-3 text-base outline-none ${
+                    isDarkMode ? 'text-white placeholder-gray-500' : 'text-gray-800 placeholder-gray-500'
+                  }`}
+                  value={input}
+                  onChange={e => setInput(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      handleSend();
+                    }
+                  }}
+                />
+                
+                <div className="flex items-center gap-1 sm:gap-2">
+                  {input.trim() || selectedImage ? (
+                    <button 
+                      onClick={() => handleSend()}
+                      disabled={isLoading}
+                      className={`p-2 text-white rounded-full transition-colors disabled:opacity-50 ${
+                        isSCXPROMode ? 'bg-orange-600 hover:bg-orange-500 shadow-[0_0_15px_rgba(249,115,22,0.4)]' :
+                        isQuantumXMode ? 'bg-indigo-600 hover:bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.4)]' :
+                        isCXCMode ? 'bg-blue-600 hover:bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.4)]' :
+                        'bg-green-600 hover:bg-green-500 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
+                      }`}
+                    >
+                      {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+                    </button>
+                  ) : (
+                    <>
+                      <button onClick={startVoiceMode} className={`p-2 rounded-full transition-colors ${
+                        isDarkMode ? 'text-gray-400 hover:text-white hover:bg-gray-800' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-200'
+                      }`}>
+                        <Mic className="w-5 h-5" />
+                      </button>
+                      <button onClick={startVoiceMode} className={`p-2 text-white rounded-full transition-colors ${
+                        isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-black hover:bg-gray-800'
+                      }`}>
+                        <AudioLines className="w-5 h-5" />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+              <div className="text-center mt-2 text-xs text-gray-400">
+                Oplum can make mistakes. Check important info.
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+
+
+function HistoryItem({ text, isDarkMode }: { text: string, isDarkMode?: boolean }) {
+  return (
+    <button className={`w-full text-left p-2 rounded-lg text-sm truncate transition-colors ${isDarkMode ? 'text-gray-300 hover:bg-gray-800' : 'text-gray-700 hover:bg-gray-200'}`}>
+      {text}
+    </button>
+  );
+}
